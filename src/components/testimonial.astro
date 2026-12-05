@@ -1,0 +1,176 @@
+---
+import { testimonials, fiverr } from "../data/testimonial";
+---
+<section class="border-t border-line" data-testimonials>
+  <div class="mx-auto max-w-6xl px-6 py-24">
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <div>
+        <h2 data-reveal class="font-display text-5xl md:text-6xl">Kind words</h2>
+        <p data-reveal class="mt-3 text-sm text-muted">
+          <span class="text-accent">★</span> {fiverr.rating} on 
+          <a href={fiverr.url} target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-accent"> Fiverr</a>
+          · {fiverr.reviews} reviews · plus direct clients
+        </p>
+      </div>
+      <div data-reveal class="flex gap-3">
+        <button
+          id="t-prev"
+          type="button"
+          aria-label="Previous testimonial"
+          class="grid h-12 w-12 place-items-center rounded-full border border-ink transition-colors hover:bg-ink hover:text-paper"
+        >←</button>
+        <button
+          id="t-next"
+          type="button"
+          aria-label="Next testimonial"
+          class="grid h-12 w-12 place-items-center rounded-full border border-ink transition-colors hover:bg-ink hover:text-paper"
+        >→</button>
+      </div>
+    </div>
+
+    <!-- Slides stack in one grid cell, so the box is always as tall as the longest quote -->
+    <div data-reveal data-t-viewport class="mt-12 grid touch-pan-y" aria-live="polite">
+      {testimonials.map((t, i) => (
+        <figure
+          data-t-slide
+          aria-hidden={i !== 0}
+          class:list={["col-start-1 row-start-1 flex flex-col justify-between gap-10", i !== 0 && "pointer-events-none opacity-0"]}
+        >
+          <div class="grid gap-2 md:grid-cols-[8rem_1fr] md:gap-4">
+            <span aria-hidden="true" class="font-display text-[9rem] leading-[0.7] text-accent md:text-[12rem]">“</span>
+            <blockquote class="text-2xl font-medium leading-snug md:text-4xl">{t.quote}</blockquote>
+          </div>
+
+          <figcaption class="flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-line pt-6">
+            <div>
+              <p class="font-display text-3xl">{t.name}</p>
+              
+            </div>
+            <span class="inline-flex items-center gap-2 rounded-full border border-line px-3 py-1 text-xs uppercase tracking-widest">
+              <span class:list={["h-2 w-2 rounded-full", t.source === "Fiverr" ? "bg-green-500" : "bg-accent"]}></span>
+              {t.source}
+            </span>
+            <p class="text-sm text-muted">{t.project}</p>
+            <p class="ml-auto text-accent" aria-label={`${t.rating} out of 5 stars`}>{"★".repeat(t.rating)}</p>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+
+    <!-- Progress bars: also work as slide selectors -->
+    <div data-reveal class="mt-10 flex gap-2">
+      {testimonials.map((_, i) => (
+        <button
+          type="button"
+          data-t-bar
+          aria-label={`Show testimonial ${i + 1}`}
+          class="group relative h-6 flex-1"
+        >
+          <span class="absolute inset-x-0 top-1/2 h-1 -translate-y-1/2 overflow-hidden rounded-full bg-line">
+            <span data-t-fill class="block h-full origin-left scale-x-0 bg-accent"></span>
+          </span>
+        </button>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  import { gsap } from "gsap";
+
+  const root = document.querySelector<HTMLElement>("[data-testimonials]");
+
+  if (root) {
+    const viewport = root.querySelector<HTMLElement>("[data-t-viewport]")!;
+    const slides = Array.from(root.querySelectorAll<HTMLElement>("[data-t-slide]"));
+    const bars = Array.from(root.querySelectorAll<HTMLElement>("[data-t-bar]"));
+    const fills = bars.map((b) => b.querySelector<HTMLElement>("[data-t-fill]")!);
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const DURATION = 7; // seconds each testimonial stays
+
+    let index = 0;
+    let busy = false;
+    let hovering = false;
+    let inView = true;
+    let timer: gsap.core.Tween | null = null;
+
+    const updatePause = () => {
+      if (!timer) return;
+      hovering || !inView ? timer.pause() : timer.resume();
+    };
+
+    const startTimer = () => {
+      timer?.kill();
+      timer = null;
+      if (reduce || slides.length < 2) return;
+      gsap.set(fills[index], { scaleX: 0 });
+      timer = gsap.to(fills[index], {
+        scaleX: 1,
+        duration: DURATION,
+        ease: "none",
+        onComplete: () => go(index + 1, 1),
+      });
+      updatePause();
+    };
+
+    const go = (target: number, dir: 1 | -1) => {
+      const next = (target + slides.length) % slides.length;
+      if (busy || next === index) return;
+      busy = true;
+
+      const from = slides[index];
+      const to = slides[next];
+      index = next;
+
+      slides.forEach((s, i) => {
+        s.setAttribute("aria-hidden", String(i !== next));
+        s.classList.toggle("pointer-events-none", i !== next);
+      });
+      // earlier bars full, later bars empty (like story progress)
+      fills.forEach((f, i) => gsap.set(f, { scaleX: i < next ? 1 : 0 }));
+
+      if (reduce) {
+        gsap.set(from, { opacity: 0 });
+        gsap.set(to, { opacity: 1, y: 0 });
+        busy = false;
+      } else {
+        gsap.to(from, { opacity: 0, y: -24 * dir, duration: 0.4, ease: "power2.in" });
+        gsap.fromTo(
+          to,
+          { opacity: 0, y: 24 * dir },
+          { opacity: 1, y: 0, duration: 0.6, delay: 0.25, ease: "power3.out", onComplete: () => (busy = false) }
+        );
+      }
+      startTimer();
+    };
+
+    root.querySelector("#t-prev")?.addEventListener("click", () => go(index - 1, -1));
+    root.querySelector("#t-next")?.addEventListener("click", () => go(index + 1, 1));
+    bars.forEach((b, i) => b.addEventListener("click", () => go(i, i > index ? 1 : -1)));
+
+    // Pause on hover or keyboard focus
+    root.addEventListener("mouseenter", () => { hovering = true; updatePause(); });
+    root.addEventListener("mouseleave", () => { hovering = false; updatePause(); });
+    root.addEventListener("focusin", () => { hovering = true; updatePause(); });
+    root.addEventListener("focusout", () => { hovering = false; updatePause(); });
+
+    // Only run while the section is on screen
+    new IntersectionObserver(
+      ([entry]) => {
+        inView = entry.isIntersecting;
+        updatePause();
+      },
+      { threshold: 0.3 }
+    ).observe(root);
+
+    // Swipe on touch screens
+    let startX = 0;
+    viewport.addEventListener("pointerdown", (e) => { startX = e.clientX; });
+    viewport.addEventListener("pointerup", (e) => {
+      const dx = e.clientX - startX;
+      if (Math.abs(dx) > 50) go(index + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+    });
+
+    startTimer();
+  }
+</script>

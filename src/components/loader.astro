@@ -1,0 +1,25 @@
+---
+const { variant = "name" } = Astro.props;
+const name = "DULANJANA".split("");
+---
+<div id="loader" data-variant={variant} aria-hidden="true">
+  <div class="loader-content relative flex h-full w-full flex-col items-center justify-center">
+    {variant === "name" ? (
+      <div class="font-display text-[16vw] leading-none">
+        {name.map((ch) => (
+          <span class="inline-block overflow-hidden align-top"><span class="loader-char">{ch}</span></span>
+        ))}
+      </div>
+    ) : (
+      <div class="font-display text-[16vw] leading-none">
+        <span id="loader-word">&nbsp;</span>
+      </div>
+    )}
+
+    <div class="absolute bottom-6 left-6 right-6 flex items-end justify-between md:bottom-10 md:left-10 md:right-10">
+      <p class="text-xs uppercase tracking-widest text-paper/60 md:text-sm">UI/UX Designer · Portfolio</p>
+      <p class="font-display text-6xl leading-none md:text-8xl"><span id="loader-count">0</span>%</p>
+    </div>
+  </div>
+  <div id="loader-bar"></div>
+</div>

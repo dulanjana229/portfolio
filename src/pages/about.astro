@@ -1,0 +1,59 @@
+---
+import Button from "../components/button.astro";
+import Layout from "../layouts/layout.astro";
+import { experience } from "../data/experience";
+
+const tools = ["Figma", "Adobe XD", "Photoshop", "Slack", "Notion", "Git", "VS Code", "Canva"];
+
+---
+<Layout title="About — Dulanjana">
+  <section class="mx-auto max-w-6xl px-6 pb-16 pt-20 md:pt-32">
+    <p class="text-sm uppercase tracking-widest text-muted">About</p>
+    <h1 class="mt-4 font-display text-7xl leading-[0.9] md:text-9xl">
+      Hi, I'm <em class="text-accent">Dulanjana</em>
+    </h1>
+  </section>
+
+  <section class="mx-auto grid max-w-6xl gap-12 px-6 pb-24 md:grid-cols-[1fr_1.4fr]">
+    <div class="aspect- 4/5 rounded-2xl bg-surface">
+      <img
+        src="/hero.png"
+        alt="Portrait of Dulanjana"
+        class="h-full w-full object-cover object-top"
+      />
+    </div>
+    <div class="space-y-6 text-lg text-muted">
+      <p>I'm a UI/UX Designer passionate about creating clean, intuitive, and meaningful digital experiences. I specialize in designing websites and mobile applications, turning ideas into user-friendly interfaces that balance visual appeal with functionality.</p>
+      <p>I believe great design goes beyond appearance. It's about understanding people, identifying problems, and creating solutions that feel simple and natural to use. My approach focuses on user needs, thoughtful details, consistency, and continuous improvement.</p>
+      <p>I'm looking forward to working on exciting digital products, collaborating with creative teams, and taking on new challenges that help me grow as a designer. I'm always open to opportunities where I can contribute my ideas, learn from others, and create meaningful experiences.</p>
+      <Button href="/cv.pdf" label="Download CV" variant="dark" />
+    </div>
+  </section>
+
+  <section class="border-t border-line">
+    <div class="mx-auto grid max-w-6xl gap-12 px-6 py-20 md:grid-cols-2">
+      <div>
+        <h2 class="font-display text-5xl">Tools</h2>
+        <ul class="mt-6 flex flex-wrap gap-3">
+          {tools.map((t) => (
+            <li class="rounded-full border border-line px-4 py-2 text-sm">{t}</li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h2 class="font-display text-5xl">Experience</h2>
+        <ul class="mt-6 divide-y divide-line border-y border-line">
+          {experience.map((e) => (
+            <li class="flex items-baseline justify-between gap-4 py-4">
+              <div>
+                <p class="font-semibold">{e.role}</p>
+                <p class="text-sm text-muted">{e.company}</p>
+              </div>
+              <span class="text-sm text-muted">{e.period}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,114 @@
+---
+import Button from "./button.astro";
+
+const links = [
+  { href: "/", label: "Home" },
+  { href: "/work", label: "Work" },
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
+];
+const path = Astro.url.pathname;
+---
+
+<header class="sticky top-0 z-50 border-b border-line bg-paper/80 backdrop-blur">
+  <nav class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+    <a href="/" class="font-display text-4xl text-accent">Dulanjana</a>
+
+    <ul class="hidden gap-8 text-sm md:flex">
+      {links.map((l) => (
+        <li>
+          <a
+            href={l.href}
+            class:list={["transition-colors hover:text-accent", path === l.href && "text-accent"]}
+          >{l.label}</a>
+        </li>
+      ))}
+    </ul>
+
+    <Button href="/contact" label="Let's talk" variant="accent" class="hidden md:inline-flex" />
+
+    <!-- Hamburger (mobile only) -->
+    <button
+      id="menu-btn"
+      type="button"
+      class="grid h-11 w-11 place-items-center rounded-full border border-line md:hidden"
+      aria-label="Open menu"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+    >
+      <span class="relative block h-4 w-5" aria-hidden="true">
+        <span class="bar bar-top"></span>
+        <span class="bar bar-mid"></span>
+        <span class="bar bar-bottom"></span>
+      </span>
+    </button>
+  </nav>
+
+  <div id="mobile-menu" class="hidden border-t border-line px-6 py-6 md:hidden">
+    <ul class="flex flex-col gap-3">
+      {links.map((l) => (
+        <li>
+          <a
+            href={l.href}
+            class:list={["font-display text-5xl leading-none", path === l.href && "text-accent"]}
+          >{l.label}</a>
+        </li>
+      ))}
+    </ul>
+    <Button href="/contact" label="Let's talk" variant="accent" class="mt-6" />
+  </div>
+</header>
+
+<style>
+  .bar {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--color-ink);
+    transition: transform 0.3s ease, opacity 0.2s ease;
+  }
+  .bar-top { top: 0; }
+  .bar-mid { top: 7px; }
+  .bar-bottom { top: 14px; }
+
+  /* Turn into an X when the menu is open */
+  #menu-btn[aria-expanded="true"] .bar-top {
+    transform: translateY(7px) rotate(45deg);
+  }
+  #menu-btn[aria-expanded="true"] .bar-mid {
+    opacity: 0;
+  }
+  #menu-btn[aria-expanded="true"] .bar-bottom {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+</style>
+
+<script>
+  const btn = document.getElementById("menu-btn");
+  const menu = document.getElementById("mobile-menu");
+
+  const setOpen = (open: boolean) => {
+    menu?.classList.toggle("hidden", !open);
+    btn?.setAttribute("aria-expanded", String(open));
+    btn?.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  };
+
+  btn?.addEventListener("click", () => {
+    setOpen(btn.getAttribute("aria-expanded") !== "true");
+  });
+
+  // Close when a link is tapped
+  menu?.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setOpen(false)));
+
+  // Close with Escape
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") setOpen(false);
+  });
+
+  // Close if the screen is resized to desktop
+  window.matchMedia("(min-width: 768px)").addEventListener("change", (e) => {
+    if (e.matches) setOpen(false);
+  });
+</script>

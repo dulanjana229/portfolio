@@ -1,0 +1,70 @@
+---
+import "../styles/global.css";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+import Loader from "../components/loader.astro";
+const {
+  title = "Dulanjana — UI/UX Designer",
+  description = "UI/UX designer crafting clear, thoughtful digital experiences. See selected work and get in touch.",
+  image = "/og.png",
+} = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL(image, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{title}</title>
+        <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Dulanjana" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Bebas+Neue&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+        <script is:inline>
+      (function () {
+        var root = document.documentElement;
+        root.classList.add("js");
+        try {
+          var seen = sessionStorage.getItem("loaded");
+          var force = /[?&]loader/.test(location.search);
+          if (seen && !force) root.classList.add("no-loader");
+          else root.classList.add("loading");
+        } catch (e) {
+          root.classList.add("no-loader");
+        }
+        // safety net: if the main script never starts, show the page anyway
+        setTimeout(function () {
+          if (!window.__siteReady) root.classList.remove("js", "loading");
+        }, 10000);
+      })();
+    </script>
+  </head>
+    <body>
+    <Loader variant="name" /> 
+    <Nav />
+    <slot />
+    <Footer />
+    <div id="cursor-ring" aria-hidden="true"></div>
+    <div id="cursor-dot" aria-hidden="true"></div>
+    <script>
+        import "../scripts/animations.ts";
+    </script>
+  </body>
+</html>
