@@ -6,7 +6,7 @@ import Loader from "../components/loader.astro";
 const {
   title = "Dulanjana — UI/UX Designer",
   description = "UI/UX designer crafting clear, thoughtful digital experiences. See selected work and get in touch.",
-  image = "/og.png",
+  image = "../og.png",
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(image, Astro.site);

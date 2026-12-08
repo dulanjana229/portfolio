@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://dulanjana-nadeeshan.netlify.app/sitemap-index.xml
+Sitemap: https://dulanjananadeeshan.netlify.app/sitemap-index.xml

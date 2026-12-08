@@ -1,6 +1,7 @@
 ---
 import Layout from "../../layouts/layout.astro";
 import CaseSection from "../../components/CaseSection.astro";
+import FigmaEmbed from "../../components/figmaembed.astro";
 import { projects } from "../../data/projects";
 
 export function getStaticPaths() {
@@ -36,7 +37,7 @@ const meta = [
     </dl>
 
     <!-- TODO: replace with your cover image -->
-    <    <div class="mt-12 aspect-[16/9] overflow-hidden rounded-2xl bg-surface">
+    <div class="mt-12 aspect-[16/9] overflow-hidden rounded-2xl bg-surface">
       {project.cover && (
         <img src={project.cover} alt={`${project.title} cover`} class="h-full w-full object-cover" />
       )}
@@ -93,13 +94,20 @@ const meta = [
     <div class="grid gap-6 sm:grid-cols-2">
       {project.screens.length
         ? project.screens.map((src, i) => (
-            <div class="overflow-hidden rounded-2xl bg-surface">
+            <div class="overflow-hidden rounded-4xl">
               <img src={src} alt={`${project.title} screen ${i + 1}`} loading="lazy" class="w-full" />
             </div>
           ))
         : Array.from({ length: 4 }).map(() => <div class="aspect-[4/3] rounded-2xl bg-surface"></div>)}
     </div>
   </CaseSection>
+
+  {project.figmaLink && (
+  <FigmaEmbed
+    src={`https://embed.figma.com/proto/${project.figmaLink.replace('https://www.figma.com/proto/', '')}?type=design`}
+    height="600px"
+  />
+)}   
 
   <!-- 05 Results -->
   <CaseSection number="05" title="Results">

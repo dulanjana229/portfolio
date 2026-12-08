@@ -1,0 +1,21 @@
+---
+interface Props {
+  src: string;
+  height?: string;
+}
+
+const { src, height = '600px' } = Astro.props;
+// Append embed-host if not already present
+const embedSrc = src.includes('embed-host=')
+  ? src
+  : `${src}${src.includes('?') ? '&' : '?'}embed-host=your-portfolio`;
+---
+
+<iframe
+  src={embedSrc}
+  width="100%"
+  height={height}
+  style="border: none; overflow: hidden;"
+  loading="lazy"
+  allowfullscreen
+/>   
