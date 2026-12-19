@@ -63,63 +63,74 @@ const base1 = {
 };
 
 const base2 = {
-  role: "UI/UX Designer", // TODO
-  timeline: "2 days", // TODO
-  tools: ["Figma", "FigJam"], // TODO
-  team: "Solo project", // TODO
-  problem: "When something breaks at home, like a leaking pipe or a faulty socket, people want help fast. Today they ask friends, scroll through classified listings, or call numbers from social media. They can't tell who is reliable, what it will cost, or when someone will arrive. The result is wasted time, uncertainty, and a real risk of hiring the wrong person.",
+  role: "UI/UX Designer",
+  timeline: "9 Days",
+  tools: ["Figma"],
+  team: "Solo project",
+  problem: "Visitors to Sri Lanka often book airport pickups and tours through messages, calls, or confusing forms. They can't easily compare vehicles, see the price upfront, or trust that the driver will arrive. The company also had no simple way to manage bookings and its fleet.",
   goals: [
-    "TODO: Goal one",
-    "TODO: Goal two",
-    "TODO: Goal three",
+    "Let travelers book a transfer in under 2 minutes",
+    "Show vehicle options and the full price before payment",
+    "Give staff an admin dashboard to manage bookings and cars",
   ],
   research: [
-    { title: "Insight one", text: "TODO: What you learned and how you found it." },
-    { title: "Insight two", text: "TODO: What you learned and how you found it." },
-    { title: "Insight three", text: "TODO: What you learned and how you found it." },
+    { title: "Travelers start with a route, not a vehicle.", text: "People arrive knowing the pickup and destination (for example, Airport → Kandy). I put the booking bar in the hero so they can start immediately." },
+    { title: "Price clarity builds trust.", text: "Hidden costs put off first-time visitors. The booking flow keeps a running summary of vehicle, extras, total, and deposit on screen at all times." },
+    { title: "Different trips need different pricing.", text: "Some users want a one-way transfer, others a full day. I added Distance, Hourly, and Flat Rate tabs in the first step." },
   ],
   process: [
-    { title: "Flows & structure", text: "TODO: Key decisions and why you made them." },
-    { title: "Wireframes", text: "TODO: What you explored and what you discarded." },
-    { title: "Visual design", text: "TODO: Style choices, components, accessibility." },
+    { title: "Flows & structure", text: "I mapped the journey into 4 steps: Ride Details → Choose a Vehicle → Contact Details → Booking Summary. A step indicator shows progress, and a ride summary stays visible so users never lose context. I also planned a separate admin flow: Overview, Bookings, Vehicles, and Add/Edit Car." , image: "/images/project-two/flow.webp" },
+    { title: "Wireframes", text: "I explored the booking form as a single long page versus a multi-step flow, and chose steps to reduce overload on one screen. For vehicles, I compared a grid with a list, and chose a list with expandable 'More Info' for specs, so users can compare price and capacity quickly." , image: "/images/project-two/wireframes.webp"},
+    { title: "Visual design", text: "A navy and indigo palette signals reliability and premium service. Rounded inputs, soft shadows, and generous white space keep the interface clean. The same components (buttons, cards, form fields) are reused across the public site and the admin dashboard, so the product feels consistent." , image: "/images/project-two/visual.webp"},
   ],
-    screens: [] as string[],
+    screens: [
+      "/images/project-two/screen-1.webp",
+      "/images/project-two/screen-2.webp",
+      "/images/project-two/screen-3.webp",
+      "/images/project-two/screen-4.webp",
+      "/images/project-two/screen-5.webp",
+      "/images/project-two/screen-6.webp",
+      "/images/project-two/screen-7.webp",
+      "/images/project-two/screen-8.webp",
+    ] as string[],
   results: [
-    { value: "+00%", label: "TODO: Metric one" },
-    { value: "00%", label: "TODO: Metric two" },
-    { value: "0.0", label: "TODO: Metric three" },
+    { value: "10+", label: "pages designed" },
+    { value: "4", label: "step booking flow" },
+    { value: "5", label: "admin dashboard screens" },
   ],
-  learnings: "TODO: What you learned, what you'd do differently, and what's next.",
+  learnings: "Designing the booking flow taught me how much a running price summary and clear step progress reduce hesitation. Designing the admin side showed me the importance of connecting both ends of a product. Next, I would fix the currency and brand naming inconsistencies, improve contrast on the hero, enrich the dashboard with revenue and pending requests, and design the mobile version.",
 };
 
 const base3 = {
-  role: "UI/UX Designer", // TODO
-  timeline: "2 days", // TODO
-  tools: ["Figma", "FigJam"], // TODO
-  team: "Solo project", // TODO
-  problem: "When something breaks at home, like a leaking pipe or a faulty socket, people want help fast. Today they ask friends, scroll through classified listings, or call numbers from social media. They can't tell who is reliable, what it will cost, or when someone will arrive. The result is wasted time, uncertainty, and a real risk of hiring the wrong person.",
+  role: "UI/UX Designer",
+  timeline: "2 days", 
+  tools: ["Figma", "Claude AI"], 
+  team: "Solo project", 
+  problem: "Event organizers need to check ticket sales constantly, but a dashboard full of equal-weight numbers makes it hard to tell what matters right now. They need to see today's sales, what's performing best, and which events need help, without digging.",
   goals: [
-    "TODO: Goal one",
-    "TODO: Goal two",
-    "TODO: Goal three",
+    "Show live ticket sales for today at a glance",
+    "Highlight best-selling categories and events",
+    "Turn data into clear next actions for the organizer",
   ],
   research: [
-    { title: "Insight one", text: "TODO: What you learned and how you found it." },
-    { title: "Insight two", text: "TODO: What you learned and how you found it." },
-    { title: "Insight three", text: "TODO: What you learned and how you found it." },
+    { title: "Organizers check 'today' first", text: "The first question is how sales are going right now. I made 'Tickets Sold Today' the largest, most colorful card, with a live indicator, a daily target and sales by hour." },
+    { title: "Numbers need context.", text: "A raw total doesn't say whether things are going well. Every metric has a comparison (vs yesterday or last week), and a delta chip shows direction at a glance." },
+    { title: "Alerts beat charts.", text: "Organizers don't want to hunt for problems. I added three insight cards at the top that say what's almost sold out, what's behind pace, and when sales peak." },
   ],
   process: [
-    { title: "Flows & structure", text: "TODO: Key decisions and why you made them." },
-    { title: "Wireframes", text: "TODO: What you explored and what you discarded." },
-    { title: "Visual design", text: "TODO: Style choices, components, accessibility." },
+    { title: "Flows & structure", text: "I organized the page by priority: insights, then today's performance and KPIs, then best sellers and revenue, then event progress, then the latest orders. The sidebar keeps core areas (Dashboard, Orders, Events, Customers, Analytics, Reviews) one click away." , image: "/images/project-three/flow.webp" },
+    { title: "Wireframes", text: "I started with a modular grid of cards so each section has one clear job. The two required sections, 'Tickets Sold Today' and 'Best Selling,' are the most prominent modules." , image: "/images/project-three/wireframes.webp" },
+    { title: "Visual design", text: "I used a purple-to-blue accent for primary actions and key numbers, soft white cards on a light background, and green, amber and red for status. Charts are minimal, with sparklines in KPI cards, a donut with a ranked list for categories, and a smooth area chart with a peak-day tooltip for revenue." , image: "/images/project-three/visuals.webp" },
   ],
-    screens: [] as string[],
+    screens: [
+      "/images/project-three/screen-1.webp"
+    ] as string[],
   results: [
-    { value: "+00%", label: "TODO: Metric one" },
-    { value: "00%", label: "TODO: Metric two" },
-    { value: "0.0", label: "TODO: Metric three" },
+    { value: "1", label: "high-fidelity dashboard" },
+    { value: "2", label: "requested sections delivered" },
+    { value: "10+", label: "reusable components" },
   ],
-  learnings: "TODO: What you learned, what you'd do differently, and what's next.",
+  learnings: "With 24 hours, I focused on hierarchy and clarity over decoration. The insight cards turned out to be the most useful part, because they translate numbers into actions. With more time I would align all time ranges, define consistent status colors, test text contrast, and design tablet and dark mode versions.",
 };
 
 const base4 = {
@@ -169,7 +180,7 @@ export const projects: Project[] = [
     title: "GoColombo Travel",
     tag: "Web Platform · UX",
     year: "2026",
-    summary: "One-line summary of the problem and outcome.",
+    summary: "A booking website and admin dashboard that lets travelers book airport transfers and tours in Sri Lanka in a few clear steps.",
     cover: "/images/project-two/cover.webp",
   },
   {
@@ -178,7 +189,7 @@ export const projects: Project[] = [
     title: "QuickFix",
     tag: "Dashboard · UI",
     year: "2025",
-    summary: "One-line summary of the problem and outcome.",
+    summary: "A redesigned event ticketing dashboard that shows organizers what's selling right now, what's trending, and what needs attention.",
     cover: "/images/project-three/cover.webp",
   },
   {
